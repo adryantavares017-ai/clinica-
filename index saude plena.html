@@ -1,0 +1,1068 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scientia Saúde Plena · Clínica e Diagnóstico por Imagem em Caçador/SC</title>
+<meta name="description" content="Consultas com 10 especialidades e exames de imagem (raio-X, ultrassom, mamografia e densitometria) no mesmo endereço, no bairro Reunidas, em Caçador/SC. Conveniada Agemed e Cisamarp.">
+<meta name="theme-color" content="#A5006A">
+<script>document.documentElement.classList.add('js')</script>
+
+<!-- Fontes: melhoria progressiva. Sem internet, a página usa as fontes de sistema abaixo. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;800&display=swap">
+
+<style>
+/* ==========================================================
+   1. TOKENS
+   ========================================================== */
+:root{
+  --brand:#A5006A;            /* rgb(165,0,106) */
+  --brand-deep:#7E0051;
+  --brand-ink:#5A003A;
+  --pastel:#FBEEF5;
+  --pastel-2:#F6E2EE;
+  --line:rgba(165,0,106,.14);
+  --action:#25D366;           /* rgb(37,211,102) */
+  --action-deep:#1DB257;
+  --ink:#2B1B26;              /* rgb(43,27,38) */
+  --ink-soft:#6B5664;
+  --white:#fff;
+  --night:#1C1018;
+
+  --f-display:"Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-body:"Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --r-card:18px;
+  --r-pill:999px;
+  --wrap:1200px;
+  --gutter:clamp(20px,4vw,40px);
+  --header-h:76px;
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+
+/* ==========================================================
+   2. BASE
+   ========================================================== */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;font-family:var(--f-body);font-size:17px;line-height:1.6;color:var(--ink);
+  background:var(--white);
+  transition:background-color .9s var(--ease);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--f-display);font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0}
+p{margin:0}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hl{color:var(--brand)}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+svg.i.fill{fill:currentColor;stroke:none}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:6px}
+
+/* Badge de contexto */
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 14px;border-radius:var(--r-pill);
+  background:var(--pastel);color:var(--brand);
+  font:600 12px/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;
+}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.badge--light{background:rgba(255,255,255,.14);color:#fff}
+
+/* Chip de ícone */
+.chip{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--pastel);color:var(--brand);flex:none}
+.chip svg.i{width:22px;height:22px}
+
+/* ==========================================================
+   3. BOTÕES (pílula)
+   ========================================================== */
+.btn{
+  --bx:0px;--by:0px;
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:54px;padding:0 26px;border-radius:var(--r-pill);border:2px solid transparent;
+  font:600 16px/1 var(--f-body);white-space:nowrap;cursor:pointer;
+  transform:translate(var(--bx),var(--by));
+  transition:transform .35s var(--ease),background-color .25s,color .25s,border-color .25s,box-shadow .3s;
+}
+.btn svg.i{width:20px;height:20px}
+.btn--wa{background:var(--action);color:#06361A;box-shadow:0 8px 22px -10px rgba(37,211,102,.8)}
+.btn--wa:hover{background:var(--action-deep);color:#fff}
+.btn--ghost{border-color:var(--brand);color:var(--brand);background:transparent}
+.btn--ghost:hover{background:var(--brand);color:#fff}
+.btn--ghost-light{border-color:rgba(255,255,255,.55);color:#fff}
+.btn--ghost-light:hover{background:#fff;color:var(--brand);border-color:#fff}
+.btn--sm{min-height:44px;padding:0 20px;font-size:15px}
+.btn--lg{min-height:64px;padding:0 34px;font-size:18px}
+.btn .arr{transition:transform .3s var(--ease)}
+.btn:hover .arr{transform:translateX(3px)}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+
+/* ==========================================================
+   4. HEADER
+   ========================================================== */
+.header{
+  position:fixed;inset:0 0 auto 0;z-index:50;height:var(--header-h);
+  background:rgba(255,255,255,.95);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);
+  border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s;
+}
+.header.is-scrolled{border-color:var(--line);box-shadow:0 10px 30px -24px rgba(43,27,38,.5)}
+.header .wrap{height:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;max-width:1320px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{width:42px;height:42px;flex:none}
+.logo-text b{display:block;font:800 19px/1 var(--f-display);letter-spacing:-.02em;color:var(--ink)}
+.logo-text b span{color:var(--brand)}
+.logo-text small{display:block;margin-top:5px;font:600 10px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+.nav{display:flex;justify-content:center;gap:34px}
+.nav a{position:relative;font-weight:500;font-size:15px;color:var(--ink);padding:6px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--brand);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.nav a:hover::after,.nav a.is-active::after{transform:scaleX(1);transform-origin:left}
+.header-actions{display:flex;align-items:center;gap:20px}
+.header-phone{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--ink)}
+.header-phone svg{color:var(--brand)}
+
+/* ==========================================================
+   5. HERO
+   ========================================================== */
+.hero{position:relative;padding:calc(var(--header-h) + 56px) 0 96px;overflow:hidden}
+.hero::before{ /* faixa diagonal pastel */
+  content:"";position:absolute;top:0;right:0;bottom:0;width:50%;
+  background:var(--pastel);
+  clip-path:polygon(22% 0,100% 0,100% 100%,0 100%);
+  z-index:-1;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(40px,5vw,56px);margin:22px 0 22px}
+.hero h1 .line{display:block}
+.hero-sub{font-size:18px;color:var(--ink-soft);max-width:520px}
+.hero-sub b{color:var(--ink);font-weight:600}
+.hero .cta-row{margin-top:34px}
+.proof{display:flex;flex-wrap:wrap;align-items:center;gap:18px 22px;margin-top:38px;padding-top:26px;border-top:1px solid var(--line);max-width:600px}
+.proof-item{display:flex;flex-direction:column;gap:3px}
+.proof-item strong{font:800 20px/1 var(--f-display);color:var(--ink)}
+.proof-item span{font-size:13px;color:var(--ink-soft)}
+.stars{display:flex;gap:2px;color:#F5B400}
+.stars svg{width:16px;height:16px}
+.proof-sep{width:1px;height:34px;background:var(--line)}
+
+/* Collage do hero */
+.hero-visual{position:relative;height:620px}
+.ph{ /* moldura de imagem com fallback desenhado */
+  position:relative;overflow:hidden;margin:0;
+  background:
+    radial-gradient(circle at 30% 25%,rgba(255,255,255,.55),transparent 55%),
+    linear-gradient(150deg,#F3D3E5,#D99BC0 60%,#B4407F);
+}
+.ph::before{ /* marca d'água quando a foto não carrega */
+  content:"";position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 22v16M22 30h16' stroke='%23fff' stroke-opacity='.35' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.ph img{position:relative;width:100%;height:100%;object-fit:cover;will-change:transform}
+.ph [data-speed]{height:118%;margin-top:-9%}
+.hero-photo{position:absolute;right:0;top:0;width:84%;height:560px;border-radius:220px 20px 20px 20px}
+.hero-photo-2{position:absolute;left:0;bottom:0;width:42%;height:230px;border-radius:20px;border:8px solid #fff;box-shadow:0 30px 60px -30px rgba(90,0,58,.45)}
+.float-card{
+  position:absolute;z-index:3;display:flex;align-items:center;gap:12px;
+  padding:14px 18px 14px 14px;background:#fff;border-radius:16px;
+  box-shadow:0 18px 40px -18px rgba(90,0,58,.35);border:1px solid var(--line);
+  font-size:14px;line-height:1.3;max-width:250px;
+}
+.float-card b{display:block;font-weight:600;color:var(--ink)}
+.float-card span{color:var(--ink-soft);font-size:13px}
+.float-card--a{top:64px;left:-6%}
+.float-card--b{right:-14px;bottom:110px}
+.float-card .chip{width:40px;height:40px}
+
+/* ==========================================================
+   6. ESPECIALIDADE PRINCIPAL (50/50)
+   ========================================================== */
+.core{display:grid;grid-template-columns:1fr 1fr;min-height:640px}
+.core-text{background:var(--brand);color:#fff;padding:96px max(var(--gutter),calc((100vw - var(--wrap))/2 + var(--gutter))) 96px max(var(--gutter),calc((100vw - var(--wrap))/2 + var(--gutter)));padding-right:64px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.core-text::after{ /* eco da diagonal do hero */
+  content:"";position:absolute;right:-1px;top:0;bottom:0;width:90px;background:var(--brand-deep);clip-path:polygon(100% 0,100% 100%,0 100%);opacity:.5
+}
+.core h2{font-size:clamp(32px,3.6vw,46px);margin:22px 0 20px;max-width:520px}
+.core h2 em{font-style:normal;color:#FFC6E7}
+.core p.lead{color:rgba(255,255,255,.82);max-width:500px}
+.checks{list-style:none;margin:30px 0 38px;padding:0;display:grid;gap:16px;max-width:520px}
+.checks li{display:flex;gap:14px;align-items:flex-start}
+.checks .ck{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--brand);flex:none;margin-top:1px}
+.checks .ck svg{width:16px;height:16px;stroke-width:2.6}
+.checks b{font-weight:600}
+.checks span{color:rgba(255,255,255,.78)}
+.core-visual{position:relative;min-height:420px}
+.core-visual .ph{position:absolute;inset:0}
+.core-tag{
+  position:absolute;left:32px;bottom:32px;z-index:2;
+  display:flex;gap:8px;flex-wrap:wrap;max-width:80%;
+}
+.core-tag span{padding:8px 14px;border-radius:var(--r-pill);background:rgba(255,255,255,.92);color:var(--brand);font-weight:600;font-size:13px;backdrop-filter:blur(6px)}
+
+/* ==========================================================
+   7. GRID DE SERVIÇOS
+   ========================================================== */
+.section{padding:120px 0}
+.head-center{text-align:center;max-width:780px;margin:0 auto 60px}
+.head-center h2,.section h2{font-size:clamp(32px,3.6vw,46px)}
+.head-center h2{margin:18px 0 14px}
+.head-center p{color:var(--ink-soft);font-size:18px}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc{
+  position:relative;padding:32px 30px 30px;border-radius:var(--r-card);
+  background:#fff;border:1px solid var(--line);
+  transition:border-color .3s,transform .45s var(--ease);
+}
+.svc:hover{border-color:rgba(165,0,106,.4);transform:translateY(-3px)}
+.svc h3{font-size:21px;margin:22px 0 8px;letter-spacing:-.01em}
+.svc p{color:var(--ink-soft);font-size:15.5px}
+.svc-num{position:absolute;top:28px;right:28px;font:600 12px/1 var(--f-body);letter-spacing:.1em;color:rgba(165,0,106,.45)}
+.svc--feat{background:var(--brand);border-color:var(--brand);color:#fff;grid-row:span 1}
+.svc--feat .chip{background:rgba(255,255,255,.16);color:#fff}
+.svc--feat p{color:rgba(255,255,255,.82)}
+.svc--feat .svc-num{color:rgba(255,255,255,.6)}
+.svc--feat .more{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-weight:600;color:#fff;border-bottom:1.5px solid rgba(255,255,255,.5);padding-bottom:3px;transition:gap .3s var(--ease),border-color .3s}
+.svc--feat .more:hover{gap:12px;border-color:#fff}
+.services-foot{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:44px;padding:26px 30px;border-radius:var(--r-card);background:var(--pastel)}
+.services-foot p{font-weight:500}
+.services-foot p span{color:var(--ink-soft);font-weight:400}
+
+/* ==========================================================
+   8. ESPECIALIDADES — SEÇÃO FIXADA COM SCROLL HORIZONTAL
+   ========================================================== */
+.hs{position:relative;color:var(--ink);transition:color .9s var(--ease)}
+.hs.is-current{color:#fff}
+.hs-sticky{height:100vh;min-height:620px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-top:var(--header-h)}
+.hs-track{display:flex;align-items:stretch;gap:0;padding-left:max(var(--gutter),calc((100vw - var(--wrap))/2 + var(--gutter)));padding-right:12vw;will-change:transform}
+.hs-intro{flex:none;width:min(440px,80vw);padding-right:64px;display:flex;flex-direction:column;justify-content:center}
+.hs-intro h2{font-size:clamp(34px,3.8vw,50px);margin:20px 0 18px}
+.hs-intro p{opacity:.78;font-size:17px}
+.hs-intro .badge{background:rgba(255,255,255,.14);color:currentColor;align-self:flex-start}
+.hs:not(.is-current) .hs-intro .badge{background:var(--pastel);color:var(--brand)}
+.panel{
+  flex:none;width:310px;min-height:440px;padding:30px 30px 28px;
+  border-left:1px solid currentColor;border-color:rgba(255,255,255,.22);
+  display:flex;flex-direction:column;position:relative;
+}
+.hs:not(.is-current) .panel{border-color:var(--line)}
+.panel-num{display:block;font:800 76px/1 var(--f-display);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px var(--num-c);opacity:.45;transition:opacity .4s}
+.hs{--num-c:var(--brand)}.hs.is-current{--num-c:#fff}
+.panel:hover .panel-num{opacity:.9}
+.panel h3{font-size:27px;margin:auto 0 12px;letter-spacing:-.015em;word-break:break-word;hyphens:auto}
+.panel p{opacity:.78;font-size:15.5px;min-height:50px}
+.panel .doc{margin-top:16px;font-size:13px;font-weight:600;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.panel .doc::before{content:"";width:18px;height:1.5px;background:currentColor}
+.panel .go{margin-top:22px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;align-self:flex-start;padding-bottom:3px;border-bottom:1.5px solid currentColor;opacity:.9;transition:gap .3s var(--ease)}
+.panel .go:hover{gap:12px}
+.panel--cta{width:400px;justify-content:center;border:0;padding-left:56px}
+.panel--cta h3{margin:0 0 14px;font-size:30px}
+.panel--cta p{margin-bottom:26px}
+.hs-progress{display:flex;align-items:center;gap:18px;margin-top:38px;padding-left:max(var(--gutter),calc((100vw - var(--wrap))/2 + var(--gutter)));padding-right:var(--gutter);font:600 13px/1 var(--f-body);letter-spacing:.1em}
+.hs-bar{position:relative;flex:1;max-width:420px;height:2px;background:currentColor;opacity:.9}
+.hs-bar{background:rgba(127,127,127,.35)}
+.hs-bar i{position:absolute;inset:0;background:currentColor;transform-origin:left;transform:scaleX(0)}
+.hs-hint{opacity:.6;font-weight:500;letter-spacing:.04em}
+
+/* ==========================================================
+   9. SOBRE
+   ========================================================== */
+.about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:80px;align-items:center}
+.about-visual{position:relative;height:640px}
+.about-photo{position:absolute;left:0;top:0;width:82%;height:560px;border-radius:20px 20px 220px 20px}
+.about-photo-2{position:absolute;right:0;bottom:0;width:46%;height:250px;border-radius:20px;border:8px solid var(--pastel)}
+.about-stamp{
+  position:absolute;left:-18px;bottom:110px;z-index:2;
+  background:var(--brand);color:#fff;border-radius:16px;padding:18px 20px;max-width:220px;
+  box-shadow:0 24px 50px -24px rgba(90,0,58,.7)
+}
+.about-stamp b{display:block;font:800 28px/1 var(--f-display)}
+.about-stamp span{font-size:13px;opacity:.85;line-height:1.35;display:block;margin-top:6px}
+.about h2{margin:18px 0 8px}
+.about .role{font:600 18px/1.4 var(--f-display);color:var(--brand);margin-bottom:26px}
+.about p.body{color:var(--ink-soft);margin-bottom:18px;max-width:560px}
+.about p.body b{color:var(--ink);font-weight:600}
+.metrics{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;margin:34px 0 38px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.metric{padding:22px 34px 22px 0;margin-right:34px;border-right:1px solid var(--line)}
+.metric:last-child{border-right:0;margin-right:0}
+.metric strong{display:block;font:800 38px/1 var(--f-display);color:var(--brand);letter-spacing:-.03em}
+.metric span{display:block;margin-top:8px;font-size:14px;color:var(--ink-soft);max-width:140px;line-height:1.35}
+
+/* ==========================================================
+   10. DEPOIMENTOS
+   ========================================================== */
+.testi-head{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end;margin-bottom:56px}
+.testi-head h2{margin-top:18px}
+.testi-head p{color:var(--ink-soft);font-size:18px;margin-top:14px;max-width:520px}
+.g-score{justify-self:end;display:flex;align-items:center;gap:16px;padding:16px 22px;background:#fff;border-radius:var(--r-card);border:1px solid var(--line)}
+.g-score strong{font:800 40px/1 var(--f-display);color:var(--ink)}
+.g-score small{display:block;font-size:13px;color:var(--ink-soft);margin-top:4px}
+.testis{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+.t-card{margin:0;background:#fff;border-radius:var(--r-card);padding:34px 30px 28px;border:1px solid var(--line);position:relative}
+.t-card:nth-child(2){margin-top:48px}
+.t-card:nth-child(3){margin-top:18px}
+.t-card::before{content:"\201C";position:absolute;right:24px;top:6px;font:800 90px/1 var(--f-display);color:var(--pastel-2)}
+.t-card blockquote{margin:18px 0 24px;font-style:italic;font-size:16.5px;line-height:1.65;color:var(--ink);position:relative}
+.t-card footer{display:flex;align-items:center;gap:12px;padding-top:20px;border-top:1px solid var(--line)}
+.t-ava{width:40px;height:40px;border-radius:50%;background:var(--pastel);color:var(--brand);display:grid;place-items:center;font:800 15px/1 var(--f-display)}
+.t-card footer b{display:block;color:var(--brand);font-weight:600;font-size:15px}
+.t-card footer span{font-size:13px;color:var(--ink-soft)}
+.testi-cta{margin-top:56px}
+
+/* ==========================================================
+   11. CONTATO
+   ========================================================== */
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:22px}
+.c-card{border-radius:20px;padding:44px}
+.c-info{background:#fff;border:1px solid var(--line)}
+.c-info h2{font-size:clamp(28px,3vw,38px);margin:16px 0 30px}
+.c-list{list-style:none;margin:0;padding:0;display:grid;gap:24px}
+.c-list li{display:flex;gap:16px;align-items:flex-start}
+.c-list b{display:block;font-weight:600;margin-bottom:2px}
+.c-list span,.c-list a{color:var(--ink-soft);font-size:15.5px}
+.c-list a:hover{color:var(--brand)}
+.c-plans{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px;padding-top:26px;border-top:1px solid var(--line);align-items:center}
+.c-plans small{font-size:13px;color:var(--ink-soft);margin-right:4px}
+.c-plans span{padding:7px 14px;border-radius:var(--r-pill);background:var(--pastel);color:var(--brand);font-weight:600;font-size:13px}
+.c-wa{background:var(--brand);color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.c-wa::after{content:"";position:absolute;right:-80px;bottom:-80px;width:320px;height:320px;border-radius:50%;border:56px solid rgba(255,255,255,.06)}
+.c-wa h2{font-size:clamp(32px,3.6vw,48px);margin:18px 0 16px;max-width:460px}
+.c-wa p{color:rgba(255,255,255,.82);max-width:420px}
+.c-wa .cta-row{position:relative;z-index:1}
+.c-wa small{display:block;margin-top:16px;font-size:13px;color:rgba(255,255,255,.7)}
+
+/* ==========================================================
+   12. FOOTER
+   ========================================================== */
+.footer{background:var(--night);color:rgba(255,255,255,.7);padding:56px 0 40px;font-size:14px}
+.footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-end}
+.footer .logo-text b{color:#fff}
+.footer .logo-text b span{color:#FF7CC6}
+.footer .logo-text small{color:rgba(255,255,255,.5)}
+.footer p{margin-top:16px;max-width:380px}
+.footer .legal{text-align:right;font-size:13px;line-height:1.7}
+
+/* ==========================================================
+   13. WHATSAPP FLUTUANTE
+   ========================================================== */
+.wa-float{
+  position:fixed;right:22px;bottom:22px;z-index:60;width:62px;height:62px;border-radius:50%;
+  background:var(--action);color:#fff;display:grid;place-items:center;
+  box-shadow:0 14px 30px -10px rgba(37,211,102,.75);
+  transition:transform .35s var(--ease);
+}
+.wa-float svg{width:32px;height:32px}
+.wa-float::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--action);animation:ring 2.6s var(--ease) infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(1.55);opacity:0}}
+
+/* ==========================================================
+   14. MOTION — reveal, cursor
+   ========================================================== */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+
+.cursor{position:fixed;left:0;top:0;z-index:999;pointer-events:none;display:none}
+.has-cursor .cursor{display:block}
+.has-cursor,.has-cursor a,.has-cursor button{cursor:none}
+.cursor-dot{
+  position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;
+  background:var(--brand);transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),background-color .3s,opacity .3s;
+}
+.cursor.is-hover .cursor-dot{width:34px;height:34px;margin:-17px 0 0 -17px;background:rgba(165,0,106,.14);box-shadow:inset 0 0 0 1.5px var(--brand)}
+.cursor.is-label .cursor-dot{width:64px;height:64px;margin:-32px 0 0 -32px;background:var(--brand);box-shadow:none}
+.cursor-label{position:absolute;transform:translate(-50%,-50%) scale(.6);font:600 10px/1 var(--f-body);letter-spacing:.14em;color:#fff;opacity:0;transition:opacity .25s,transform .3s var(--ease);white-space:nowrap}
+.cursor.is-label .cursor-label{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.cursor.on-dark .cursor-dot{background:#fff}
+.cursor.on-dark.is-hover .cursor-dot{background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1.5px #fff}
+.cursor.on-dark.is-label .cursor-dot{background:#fff}
+.cursor.on-dark .cursor-label{color:var(--brand)}
+
+/* ==========================================================
+   15. RESPONSIVO
+   ========================================================== */
+@media (max-width:1120px){
+  .header-phone{display:none}
+  .nav{gap:24px}
+  .hero-grid{gap:32px}
+  .about-grid{gap:48px}
+}
+@media (max-width:900px){
+  :root{--header-h:66px}
+  body{font-size:16px}
+  .nav{display:none}
+  .header .wrap{grid-template-columns:1fr auto}
+  .logo-mark{width:36px;height:36px}
+  .logo-text b{font-size:17px}
+  .logo-text small{font-size:9px}
+
+  .hero{padding:calc(var(--header-h) + 36px) 0 64px}
+  .hero::before{top:auto;height:520px;width:100%;clip-path:polygon(0 14%,100% 0,100% 100%,0 100%)}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-sub{font-size:17px}
+  .hero .cta-row .btn{flex:1 1 220px}
+  .proof-sep{display:none}
+  .hero-visual{height:480px;margin-top:8px}
+  .hero-photo{height:420px;width:88%;border-radius:160px 20px 20px 20px}
+  .hero-photo-2{width:48%;height:170px}
+  .float-card{max-width:210px;padding:10px 14px 10px 10px;font-size:13px}
+  .float-card--a{top:180px;left:auto;right:0}
+  .float-card--a p span{display:none}
+  .float-card--b{right:0;bottom:70px}
+
+  .core{grid-template-columns:1fr}
+  .core-text{padding:72px var(--gutter)}
+  .core-text::after{display:none}
+  .core-visual{min-height:360px}
+
+  .section{padding:84px 0}
+  .services{grid-template-columns:1fr 1fr}
+  .services-foot{flex-direction:column;align-items:flex-start}
+
+  .about-grid{grid-template-columns:1fr}
+  .about-visual{height:460px}
+  .about-photo{height:400px;width:86%}
+  .about-photo-2{height:180px;width:50%}
+  .about-stamp{left:0;bottom:40px}
+
+  .testi-head{grid-template-columns:1fr}
+  .g-score{justify-self:start}
+  .testis{grid-template-columns:1fr}
+  .t-card:nth-child(n){margin-top:0}
+
+  .contact-grid{grid-template-columns:1fr}
+  .c-card{padding:32px 26px}
+  .footer .legal{text-align:left}
+}
+@media (max-width:620px){
+  .services{grid-template-columns:1fr}
+  .metrics{grid-template-columns:repeat(3,1fr)}
+  .metric{padding:18px 12px 18px 0;margin-right:12px}
+  .metric strong{font-size:30px}
+  .header-actions .btn{padding:0 14px;min-height:42px;font-size:14px;gap:7px}
+  .header .wrap{gap:12px}
+  .header-actions .btn .lbl-long{display:none}
+  .logo{gap:9px}
+  .logo-text b{font-size:15px;white-space:nowrap}
+  .logo-text small{font-size:7.5px;letter-spacing:.06em;white-space:nowrap}
+  .badge{font-size:10.5px;letter-spacing:.08em}
+  .hero-visual{height:420px}
+  .hero-photo{height:360px}
+  .float-card--b{bottom:40px}
+}
+@media (min-width:621px){.header-actions .btn .lbl-short{display:none}}
+
+/* Especialidades sem pin (mobile / sem JS / movimento reduzido) */
+.hs.is-static .hs-sticky{height:auto;min-height:0;padding:96px 0}
+.hs.is-static .hs-track{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.hs.is-static .hs-track::-webkit-scrollbar{display:none}
+.hs.is-static .panel{scroll-snap-align:start;width:270px;min-height:360px}
+.hs.is-static .hs-progress{display:none}
+@media (max-width:900px){
+  .hs.is-static .hs-track{flex-wrap:nowrap}
+  .hs-intro{width:84vw;padding-right:28px}
+  .panel--cta{width:300px;padding-left:28px}
+}
+
+/* ==========================================================
+   16. PREFERS-REDUCED-MOTION
+   ========================================================== */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important}
+  .js .reveal{transform:none;transition:opacity .6s ease}
+  .btn,.svc,.wa-float{transition:background-color .2s,color .2s,border-color .2s;transform:none!important}
+  .svc:hover{transform:none}
+  .ph [data-speed]{height:100%;margin-top:0;transform:none!important}
+  .cursor{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Sprite de ícones ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.87 9.87 0 0 0 12.04 2zm0 18.15h-.01a8.23 8.23 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.24 8.24 0 0 1 8.24 8.25c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.7-4.9 4.5 1.4 6.6L12 17l-6 3.4 1.4-6.6-4.9-4.5 6.6-.7z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M7.5 15.5a4.5 4.5 0 0 1 9 0M10 12.5a2 2 0 0 1 4 0"/></symbol>
+  <symbol id="i-ribbon" viewBox="0 0 24 24"><path d="M12 3c-2 0-3.5 1.6-3.5 3.6 0 2.4 1.7 5 3.5 7.4 1.8-2.4 3.5-5 3.5-7.4C15.5 4.6 14 3 12 3z"/><path d="M9.6 11.2L6 20l3-1 1.6 2.6 1.4-5.6M14.4 11.2L18 20l-3-1-1.6 2.6-1.4-5.6"/></symbol>
+  <symbol id="i-bone" viewBox="0 0 24 24"><path d="M17 10c.7-.7 1.7-.6 2.4-.1a2 2 0 0 0-1.3-3.5A2 2 0 0 0 14.6 5c.5.7.6 1.7-.1 2.4l-7.1 7.1c-.7.7-1.7.6-2.4.1a2 2 0 0 0 1.3 3.5 2 2 0 0 0 3.1 1.5c-.5-.7-.6-1.7.1-2.4z"/></symbol>
+  <symbol id="i-xray" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 6v12M9 8.5h6M8.5 11.5h7M9 14.5h6"/></symbol>
+  <symbol id="i-child" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="2.5"/><path d="M12 9v6M7.5 11l4.5 2 4.5-2M9.5 21l2.5-6 2.5 6"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M20.8 8.6a5 5 0 0 0-8.8-3.2A5 5 0 0 0 3.2 8.6c0 5.4 8.8 11 8.8 11s8.8-5.6 8.8-11z"/><path d="M3.8 12h3.7l2-3 3 6 2-3h5.7"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+</svg>
+
+<!-- Cursor customizado (desktop) -->
+<div class="cursor" aria-hidden="true"><div class="cursor-dot"></div><div class="cursor-label"></div></div>
+
+<!-- =========================================================
+     HEADER
+     ========================================================= -->
+<header class="header" id="top">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Scientia Saúde Plena — início">
+      <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect width="48" height="48" rx="14" fill="#A5006A"/>
+        <path d="M24 13v22M13 24h22" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        <path d="M34.5 13.5a15 15 0 0 1 0 21" stroke="#FFC6E7" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span class="logo-text"><b>Scientia <span>Saúde Plena</span></b><small>Clínica &amp; Diagnóstico por Imagem</small></span>
+    </a>
+
+    <nav class="nav" aria-label="Seções">
+      <a href="#exames">Exames</a>
+      <a href="#especialidades">Especialidades</a>
+      <a href="#clinica">A clínica</a>
+      <a href="#contato">Contato</a>
+    </nav>
+
+    <div class="header-actions">
+      <!-- SUBSTITUIR: telefone fixo completo -->
+      <a class="header-phone" href="tel:+554935630000" data-phone><svg class="i"><use href="#i-phone"/></svg><span data-phone-label>(49) 3563-0000</span></a>
+      <a class="btn btn--wa btn--sm magnetic" data-wa="Olá! Gostaria de agendar uma consulta na Scientia Saúde Plena." target="_blank" rel="noopener">
+        <svg class="i fill"><use href="#i-wa"/></svg><span class="lbl-long">Agendar pelo WhatsApp</span><span class="lbl-short">Agendar</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- =========================================================
+     HERO
+     ========================================================= -->
+<section class="hero" data-tone="light" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="badge reveal">Saúde integral · Bairro Reunidas, Caçador/SC</span>
+      <h1 id="hero-title">
+        <span class="line reveal" style="--d:.08s">Cuidar da saúde</span>
+        <span class="line reveal" style="--d:.16s">não precisa virar</span>
+        <span class="line reveal hl" style="--d:.24s">uma maratona.</span>
+      </h1>
+      <p class="hero-sub reveal" style="--d:.32s">
+        Especialista e exame de imagem <b>no mesmo endereço</b>. Você sai da consulta, faz o exame aqui
+        e volta com o resultado para o mesmo médico, sempre com <b>calma e uma explicação clara</b> de cada passo.
+      </p>
+      <div class="cta-row reveal" style="--d:.4s">
+        <a class="btn btn--wa magnetic" data-wa="Olá! Gostaria de agendar uma consulta na Scientia Saúde Plena." target="_blank" rel="noopener">
+          <svg class="i fill"><use href="#i-wa"/></svg>Agende sua consulta
+        </a>
+        <a class="btn btn--ghost magnetic" href="#exames">Ver tratamentos <svg class="i arr"><use href="#i-arrow"/></svg></a>
+      </div>
+
+      <!-- SUBSTITUIR: nota e número de avaliações reais do Google -->
+      <div class="proof reveal" style="--d:.48s">
+        <div class="proof-item">
+          <div class="stars" aria-label="5 estrelas">
+            <svg class="i fill"><use href="#i-star"/></svg><svg class="i fill"><use href="#i-star"/></svg><svg class="i fill"><use href="#i-star"/></svg><svg class="i fill"><use href="#i-star"/></svg><svg class="i fill"><use href="#i-star"/></svg>
+          </div>
+          <span><b style="color:var(--ink)">4,9</b> · 180+ avaliações no Google</span>
+        </div>
+        <span class="proof-sep"></span>
+        <div class="proof-item"><strong>10</strong><span>especialidades médicas</span></div>
+        <span class="proof-sep"></span>
+        <div class="proof-item"><strong>Agemed + Cisamarp</strong><span>convênios aceitos</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <figure class="ph hero-photo" data-cursor="VER">
+        <img data-speed="-0.06" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1100&q=80" alt="" onerror="this.remove()">
+      </figure>
+      <figure class="ph hero-photo-2" data-cursor="VER">
+        <img data-speed="0.05" src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=700&q=80" alt="" onerror="this.remove()">
+      </figure>
+      <div class="float-card float-card--a reveal" style="--d:.6s">
+        <span class="chip"><svg class="i"><use href="#i-scan"/></svg></span>
+        <p><b>Exames de imagem no local</b><span>Raio-X, ultrassom, mamografia e densitometria</span></p>
+      </div>
+      <div class="float-card float-card--b reveal" style="--d:.75s">
+        <span class="chip"><svg class="i"><use href="#i-shield"/></svg></span>
+        <p><b>Conveniada Agemed e Cisamarp</b><span>Mais acesso, menos burocracia</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     ESPECIALIDADE PRINCIPAL — DIAGNÓSTICO POR IMAGEM
+     ========================================================= -->
+<section class="core" id="exames" aria-labelledby="core-title">
+  <div class="core-text">
+    <span class="badge badge--light reveal">Centro de diagnóstico por imagem</span>
+    <h2 id="core-title" class="reveal" style="--d:.08s">O exame que o médico pediu, <em>feito aqui mesmo.</em></h2>
+    <p class="lead reveal" style="--d:.16s">
+      Sabe quando a consulta termina com uma guia de exame e a pergunta “onde eu faço isso?”. Aqui a resposta é a sala ao lado.
+      O laudo chega ao especialista da casa e o seu tratamento começa antes.
+    </p>
+    <ul class="checks">
+      <li class="reveal" style="--d:.2s"><span class="ck"><svg class="i"><use href="#i-check"/></svg></span><p><b>Mamografia sem pressa e sem constrangimento.</b> <span>Ambiente reservado e uma equipe que explica cada etapa antes de começar.</span></p></li>
+      <li class="reveal" style="--d:.28s"><span class="ck"><svg class="i"><use href="#i-check"/></svg></span><p><b>Resultado que não se perde no caminho.</b> <span>Imagem e laudo seguem direto para o médico que vai acompanhar você.</span></p></li>
+      <li class="reveal" style="--d:.36s"><span class="ck"><svg class="i"><use href="#i-check"/></svg></span><p><b>Quatro exames, um endereço.</b> <span>Radiologia, ultrassonografia, mamografia e densitometria óssea no bairro Reunidas.</span></p></li>
+    </ul>
+    <div class="cta-row reveal" style="--d:.42s">
+      <a class="btn btn--wa magnetic" data-wa="Olá! Gostaria de agendar um exame de imagem na Scientia." target="_blank" rel="noopener"><svg class="i fill"><use href="#i-wa"/></svg>Agendar meu exame</a>
+      <a class="btn btn--ghost btn--ghost-light magnetic" href="#servicos">Ver todos os exames <svg class="i arr"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+  <div class="core-visual">
+    <figure class="ph" data-cursor="EXPLORAR">
+      <img data-speed="-0.08" src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1400&q=80" alt="Sala de exames da clínica" onerror="this.remove()">
+    </figure>
+    <div class="core-tag" aria-hidden="true"><span>Radiologia</span><span>Ultrassom</span><span>Mamografia</span><span>Densitometria</span></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     GRID DE SERVIÇOS
+     ========================================================= -->
+<section class="section" id="servicos" data-tone="light" aria-labelledby="svc-title">
+  <div class="wrap">
+    <div class="head-center">
+      <span class="badge reveal">Exames e cuidados</span>
+      <h2 id="svc-title" class="reveal" style="--d:.08s">Do check-up ao <span class="hl">exame de rotina</span></h2>
+      <p class="reveal" style="--d:.16s">Tudo o que costuma exigir três endereços diferentes, organizado em um só, com horário marcado e equipe que conhece o seu histórico.</p>
+    </div>
+
+    <div class="services">
+      <article class="svc svc--feat reveal" data-cursor="VER">
+        <span class="svc-num">01</span>
+        <span class="chip"><svg class="i"><use href="#i-cal"/></svg></span>
+        <h3>Check-up integrado</h3>
+        <p>Consulta com o especialista, exames de imagem e retorno organizados em um único roteiro. Você não precisa montar o quebra-cabeça.</p>
+        <a class="more" data-wa="Olá! Quero saber mais sobre o check-up integrado da Scientia." target="_blank" rel="noopener">Saiba mais <svg class="i" style="width:18px;height:18px"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="svc reveal" style="--d:.06s">
+        <span class="svc-num">02</span>
+        <span class="chip"><svg class="i"><use href="#i-ribbon"/></svg></span>
+        <h3>Mamografia</h3>
+        <p>Rastreamento do câncer de mama em sala reservada, no seu tempo e com orientação antes do exame.</p>
+      </article>
+      <article class="svc reveal" style="--d:.12s">
+        <span class="svc-num">03</span>
+        <span class="chip"><svg class="i"><use href="#i-scan"/></svg></span>
+        <h3>Ultrassonografia</h3>
+        <p>Exames de rotina e de acompanhamento, com agenda próxima e imagem pronta para o seu médico.</p>
+      </article>
+      <article class="svc reveal" style="--d:.06s">
+        <span class="svc-num">04</span>
+        <span class="chip"><svg class="i"><use href="#i-bone"/></svg></span>
+        <h3>Densitometria óssea</h3>
+        <p>Mede a resistência dos ossos e ajuda a prevenir osteoporose e fraturas antes que elas aconteçam.</p>
+      </article>
+      <article class="svc reveal" style="--d:.12s">
+        <span class="svc-num">05</span>
+        <span class="chip"><svg class="i"><use href="#i-xray"/></svg></span>
+        <h3>Radiologia</h3>
+        <p>Raio-X rápido, sem fila de pronto-socorro, para avaliar ossos, tórax e articulações.</p>
+      </article>
+      <article class="svc reveal" style="--d:.18s">
+        <span class="svc-num">06</span>
+        <span class="chip"><svg class="i"><use href="#i-child"/></svg></span>
+        <h3>Saúde da criança</h3>
+        <p>Pediatria com tempo para ouvir os pais, examinar sem susto e explicar o que vem a seguir.</p>
+      </article>
+    </div>
+
+    <div class="services-foot reveal">
+      <p>Não sabe qual exame precisa? <span>Mande a foto da guia pelo WhatsApp e a recepção orienta você.</span></p>
+      <div class="cta-row">
+        <a class="btn btn--wa magnetic" data-wa="Olá! Tenho uma guia de exame e gostaria de agendar." target="_blank" rel="noopener"><svg class="i fill"><use href="#i-wa"/></svg>Enviar minha guia</a>
+        <a class="btn btn--ghost magnetic" href="#especialidades">Ver especialidades <svg class="i arr"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     ESPECIALIDADES — PINNED + HORIZONTAL
+     ========================================================= -->
+<section class="hs" id="especialidades" data-tone="brand" aria-labelledby="hs-title">
+  <div class="hs-sticky">
+    <div class="hs-track">
+      <div class="hs-intro">
+        <span class="badge">10 especialidades</span>
+        <h2 id="hs-title">Um especialista para cada parte de você.</h2>
+        <p>Do coração à pele, da criança ao avô. Os médicos conversam entre si, e o seu prontuário fica num lugar só.</p>
+      </div>
+
+      <article class="panel" data-cursor="EXPLORAR"><span class="panel-num">01</span><h3>Cardiologia</h3><p>Pressão, palpitação, cansaço e check-up do coração.</p><span class="doc">Dr. Mateus Frezza de Oliveira</span><a class="go" data-wa="Olá! Gostaria de agendar com a Cardiologia." target="_blank" rel="noopener">Agendar <svg class="i" style="width:16px;height:16px"><use href="#i-arrow"/></svg></a></article>
+      <article class="panel" data-cursor="EXPLORAR"><span class="panel-num">02</span><h3>Dermatologia</h3><p>Pele, cabelo e unhas, do preventivo ao tratamento.</p><a class="go" data-wa="Olá! Gostaria de agendar com a Dermatologia." target="_blank" rel="noopener">Agendar <svg class="i" style="width:16px;height:16px"><use href="#i-arrow"/></svg></a></article>
+      <article class="panel" data-cursor="EXPLORAR"><span class="panel-num">03</span><h3>Gastro&shy;enterologia</h3><p>Azia, refluxo, intestino preso ou solto demais.</p><a class="go" data-wa="Olá! Gostaria de agendar com a Gastroenterologia." target="_blank" rel="noopener">Agendar <svg class="i" style="width:16px;height:16px"><use href="#i-arrow"/></svg></a></article>
+      <article class="panel" data-cursor="EXPLORAR"><span class="panel-num">04</span><h3>Ginecologia</h3><p>Saúde da mulher em todas as fases, com escuta e respeito.</p><a class="go" data-wa="Olá! Gostaria de agendar com a Ginecologia." target="_blank" rel="noopener">Agendar <svg class="i" style="width:16px;height:16px"><use href="#i-arrow"/></svg></a></article>
+      <article class="panel" data-cursor="EXPLORAR"><span class="panel-num">05</span><h3>Neurologia</h3><p>Dor de cabeça frequente, tontura, sono e memória.</p><a class="go" data-wa="Olá! Gostaria de agendar com a Neurologia." target="_blank" rel="noopener">Agendar <svg class="i" style="width:16px;height:16px"><use href="#i-arrow"/></svg></a></article>
+      <article class="panel" data-cursor="EXPLORAR"><span class="panel-num">06</span><h3>Ortopedia</h3><p>Coluna, joelho, ombro: dor que atrapalha o dia a dia.</p><a class="go" data-wa="Olá! Gostaria de agendar com a Ortopedia." target="_blank" rel="noopener">Agendar <svg class="i" style="width:16px;height:16px"><use href="#i-arrow"/></svg></a></article>
+      <article class="panel" data-cursor="EXPLORAR"><span class="panel-num">07</span><h3>Otorrino&shy;laringologia</h3><p>Ouvido, nariz e garganta. Sinusite, ronco e zumbido.</p><span class="doc">Dra. Verônica Dalmas Padilha</span><a class="go" data-wa="Olá! Gostaria de agendar com a Otorrinolaringologia." target="_blank" rel="noopener">Agendar <svg class="i" style="width:16px;height:16px"><use href="#i-arrow"/></svg></a></article>
+      <article class="panel" data-cursor="EXPLORAR"><span class="panel-num">08</span><h3>Pediatria</h3><p>Do recém-nascido ao adolescente, sem consulta corrida.</p><a class="go" data-wa="Olá! Gostaria de agendar com a Pediatria." target="_blank" rel="noopener">Agendar <svg class="i" style="width:16px;height:16px"><use href="#i-arrow"/></svg></a></article>
+      <article class="panel" data-cursor="EXPLORAR"><span class="panel-num">09</span><h3>Reumatologia</h3><p>Dor nas articulações, inflamação e doenças autoimunes.</p><a class="go" data-wa="Olá! Gostaria de agendar com a Reumatologia." target="_blank" rel="noopener">Agendar <svg class="i" style="width:16px;height:16px"><use href="#i-arrow"/></svg></a></article>
+      <article class="panel" data-cursor="EXPLORAR"><span class="panel-num">10</span><h3>Urologia</h3><p>Saúde urinária e masculina, sem receio de perguntar.</p><a class="go" data-wa="Olá! Gostaria de agendar com a Urologia." target="_blank" rel="noopener">Agendar <svg class="i" style="width:16px;height:16px"><use href="#i-arrow"/></svg></a></article>
+
+      <div class="panel panel--cta">
+        <h3>Não sabe por qual especialista começar?</h3>
+        <p>Conte o que está sentindo pelo WhatsApp. A recepção indica o médico certo, sem julgamento.</p>
+        <a class="btn btn--wa magnetic" data-wa="Olá! Não sei qual especialista procurar, podem me orientar?" target="_blank" rel="noopener" style="align-self:flex-start"><svg class="i fill"><use href="#i-wa"/></svg>Pedir orientação</a>
+      </div>
+    </div>
+
+    <div class="hs-progress" aria-hidden="true">
+      <span class="hs-count">01 / 10</span>
+      <span class="hs-bar"><i></i></span>
+      <span class="hs-hint">Role para explorar →</span>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     SOBRE A CLÍNICA
+     ========================================================= -->
+<section class="section about" id="clinica" data-tone="pastel" aria-labelledby="about-title">
+  <div class="wrap about-grid">
+    <div class="about-visual">
+      <figure class="ph about-photo" data-cursor="VER">
+        <img data-speed="-0.06" src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1100&q=80" alt="Médico conversando com paciente em consultório" onerror="this.remove()">
+      </figure>
+      <figure class="ph about-photo-2" data-cursor="VER">
+        <img data-speed="0.06" src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=700&q=80" alt="" onerror="this.remove()">
+      </figure>
+      <div class="about-stamp reveal" style="--d:.2s"><b>1 endereço</b><span>para consulta, exame e retorno</span></div>
+    </div>
+
+    <div>
+      <span class="badge reveal">Quem cuida de você</span>
+      <h2 id="about-title" class="reveal" style="--d:.06s">Scientia Saúde Plena</h2>
+      <p class="role reveal" style="--d:.12s">Clínica multidisciplinar e centro de diagnóstico em Caçador</p>
+      <p class="body reveal" style="--d:.18s">
+        Reunimos especialistas de dez áreas e um centro de imagem completo no bairro Reunidas. No corpo clínico estão nomes como a
+        <b>Dra. Verônica Dalmas Padilha</b>, otorrinolaringologista, e o <b>Dr. Mateus Frezza de Oliveira</b>, cardiologista,
+        trabalhando lado a lado com a equipe de radiologia, ultrassom, mamografia e densitometria.
+      </p>
+      <p class="body reveal" style="--d:.24s">
+        “Saúde plena” é como a gente trabalha: olhar para a pessoa inteira, não só para o exame. Consulta sem pressa,
+        palavras simples e espaço para você perguntar o que quiser. Quem chega com receio deve sair entendendo o que tem
+        e o que fazer agora.
+      </p>
+      <div class="metrics reveal" style="--d:.3s">
+        <div class="metric"><strong data-count="10">10</strong><span>especialidades médicas</span></div>
+        <div class="metric"><strong data-count="4">4</strong><span>tipos de exame de imagem</span></div>
+        <div class="metric"><strong data-count="2">2</strong><span>convênios: Agemed e Cisamarp</span></div>
+      </div>
+      <div class="cta-row reveal" style="--d:.36s">
+        <a class="btn btn--wa magnetic" data-wa="Olá! Gostaria de agendar uma consulta na Scientia Saúde Plena." target="_blank" rel="noopener"><svg class="i fill"><use href="#i-wa"/></svg>Agende sua consulta</a>
+        <a class="btn btn--ghost magnetic" href="#contato">Como chegar <svg class="i arr"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     DEPOIMENTOS
+     SUBSTITUIR: os três textos abaixo são exemplos de estrutura.
+     Troque por avaliações reais do Google, com autorização dos pacientes.
+     ========================================================= -->
+<section class="section" data-tone="pastel2" aria-labelledby="t-title" style="padding-top:40px">
+  <div class="wrap">
+    <div class="testi-head">
+      <div>
+        <span class="badge reveal">Depoimentos</span>
+        <h2 id="t-title" class="reveal" style="--d:.06s">Chegaram com receio.<br><span class="hl">Saíram com respostas.</span></h2>
+        <p class="reveal" style="--d:.12s">O que os pacientes contam depois de passar pela Scientia.</p>
+      </div>
+      <div class="g-score reveal" style="--d:.18s">
+        <strong>4,9</strong>
+        <div>
+          <div class="stars"><svg class="i fill"><use href="#i-star"/></svg><svg class="i fill"><use href="#i-star"/></svg><svg class="i fill"><use href="#i-star"/></svg><svg class="i fill"><use href="#i-star"/></svg><svg class="i fill"><use href="#i-star"/></svg></div>
+          <small>180+ avaliações no Google</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="testis">
+      <figure class="t-card reveal">
+        <div class="stars"><svg class="i fill"><use href="#i-star"/></svg><svg class="i fill"><use href="#i-star"/></svg><svg class="i fill"><use href="#i-star"/></svg><svg class="i fill"><use href="#i-star"/></svg><svg class="i fill"><use href="#i-star"/></svg></div>
+        <blockquote>“Fiz a consulta com o cardiologista e o exame no mesmo dia, sem sair do prédio. Para quem trabalha o dia todo, isso faz toda a diferença.”</blockquote>
+        <footer><span class="t-ava">M</span><p><b>Marcos R.</b><span>Avaliação no Google</span></p></footer>
+      </figure>
+      <figure class="t-card reveal" style="--d:.1s">
+        <div class="stars"><svg class="i fill"><use href="#i-star"/></svg><svg class="i fill"><use href="#i-star"/></svg><svg class="i fill"><use href="#i-star"/></svg><svg class="i fill"><use href="#i-star"/></svg><svg class="i fill"><use href="#i-star"/></svg></div>
+        <blockquote>“Eu adiava a mamografia por medo. A técnica explicou tudo com calma antes de começar e foi muito mais tranquilo do que eu imaginava.”</blockquote>
+        <footer><span class="t-ava">A</span><p><b>Ana Paula S.</b><span>Avaliação no Google</span></p></footer>
+      </figure>
+      <figure class="t-card reveal" style="--d:.2s">
+        <div class="stars"><svg class="i fill"><use href="#i-star"/></svg><svg class="i fill"><use href="#i-star"/></svg><svg class="i fill"><use href="#i-star"/></svg><svg class="i fill"><use href="#i-star"/></svg><svg class="i fill"><use href="#i-star"/></svg></div>
+        <blockquote>“Levei meu filho na pediatria e depois fui na otorrino. Atendimento atencioso nas duas, e a recepção resolveu tudo pelo WhatsApp.”</blockquote>
+        <footer><span class="t-ava">J</span><p><b>Juliana K.</b><span>Avaliação no Google</span></p></footer>
+      </figure>
+    </div>
+
+    <div class="cta-row testi-cta reveal">
+      <a class="btn btn--wa magnetic" data-wa="Olá! Gostaria de agendar uma consulta na Scientia Saúde Plena." target="_blank" rel="noopener"><svg class="i fill"><use href="#i-wa"/></svg>Quero ser atendido também</a>
+      <a class="btn btn--ghost magnetic" href="#especialidades">Ver especialidades <svg class="i arr"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     CONTATO
+     ========================================================= -->
+<section class="section" id="contato" data-tone="light" aria-labelledby="c-title">
+  <div class="wrap contact-grid">
+    <div class="c-card c-info reveal">
+      <span class="badge">Contato</span>
+      <h2 id="c-title">Fácil de achar, <span class="hl">fácil de falar.</span></h2>
+      <ul class="c-list">
+        <li><span class="chip"><svg class="i"><use href="#i-pin"/></svg></span><p><b>Endereço</b><a href="https://www.google.com/maps/search/?api=1&query=Rua+Herculano+Coelho+de+Souza+1047+Reunidas+Ca%C3%A7ador+SC" target="_blank" rel="noopener" data-cursor="MAPA">R. Herculano Coelho de Souza, 1047 · Reunidas<br>Caçador · SC</a></p></li>
+        <!-- SUBSTITUIR: telefone e horário reais -->
+        <li><span class="chip"><svg class="i"><use href="#i-phone"/></svg></span><p><b>Telefone</b><a href="tel:+554935630000" data-phone><span data-phone-label>(49) 3563-0000</span></a></p></li>
+        <li><span class="chip"><svg class="i"><use href="#i-clock"/></svg></span><p><b>Horário de atendimento</b><span>Segunda a sexta, das 8h às 18h</span></p></li>
+      </ul>
+      <div class="c-plans"><small>Convênios</small><span>Agemed</span><span>Cisamarp</span><span>Particular</span></div>
+    </div>
+
+    <div class="c-card c-wa reveal" style="--d:.1s">
+      <div>
+        <span class="badge badge--light">Agendamento pelo WhatsApp</span>
+        <h2>Mande um “oi”. A gente cuida do resto.</h2>
+        <p>Consulta, exame ou dúvida sobre convênio: fale direto com a recepção, sem formulário e sem ficar esperando na linha.</p>
+      </div>
+      <div class="cta-row">
+        <div>
+          <a class="btn btn--wa btn--lg magnetic" data-wa="Olá! Gostaria de agendar na Scientia Saúde Plena." target="_blank" rel="noopener"><svg class="i fill"><use href="#i-wa"/></svg>Chamar no WhatsApp</a>
+          <small>Resposta em horário comercial.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <div class="logo">
+        <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#A5006A"/><path d="M24 13v22M13 24h22" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M34.5 13.5a15 15 0 0 1 0 21" stroke="#FFC6E7" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+        <span class="logo-text"><b>Scientia <span>Saúde Plena</span></b><small>Clínica &amp; Diagnóstico por Imagem</small></span>
+      </div>
+      <p>Saúde integral sob o mesmo teto, no bairro Reunidas, em Caçador/SC.</p>
+    </div>
+    <div class="legal">
+      <!-- SUBSTITUIR: Responsável técnico e CRM (exigência do CFM para publicidade médica) -->
+      Responsável técnico: Nome do Médico · CRM/SC 00000<br>
+      © <span data-year>2026</span> Scientia Saúde Plena. Todos os direitos reservados.
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float magnetic" data-wa="Olá! Gostaria de agendar na Scientia Saúde Plena." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg class="i fill"><use href="#i-wa"/></svg>
+</a>
+
+<!-- GSAP + ScrollTrigger (melhoria progressiva: sem internet, o script abaixo usa a versão nativa) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+<script>
+/* =========================================================
+   CONFIGURAÇÃO — edite aqui
+   ========================================================= */
+const CONFIG = {
+  whatsapp: '5549900000000',   // SUBSTITUIR: DDI + DDD + número, só dígitos
+};
+
+window.addEventListener('DOMContentLoaded', () => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* ---------- Links de WhatsApp (canal único de conversão) ---------- */
+  document.querySelectorAll('[data-wa]').forEach(a => {
+    a.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(a.dataset.wa)}`;
+  });
+  document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
+
+  /* ---------- Header ---------- */
+  const header = document.querySelector('.header');
+  const onScrollHeader = () => header.classList.toggle('is-scrolled', scrollY > 10);
+  onScrollHeader(); addEventListener('scroll', onScrollHeader, {passive:true});
+
+  /* ---------- Reveal (opacidade; transform só sem reduced-motion) ---------- */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {rootMargin:'0px 0px -8% 0px', threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ---------- Transição de cor entre seções, disparada pelo scroll ---------- */
+  const TONES = { light:'#ffffff', pastel:'#FBEEF5', pastel2:'#F8E8F1', brand:'#A5006A' };
+  const toneSections = [...document.querySelectorAll('[data-tone]')];
+  const navLinks = [...document.querySelectorAll('.nav a')];
+  let currentTone = null;
+  function updateTone(){
+    const mid = innerHeight * .5;
+    let active = toneSections[0];
+    for (const s of toneSections){
+      const r = s.getBoundingClientRect();
+      if (r.top <= mid && r.bottom > mid) { active = s; break; }
+    }
+    if (active !== currentTone){
+      currentTone = active;
+      document.body.style.backgroundColor = TONES[active.dataset.tone] || '#fff';
+      toneSections.forEach(s => s.classList.toggle('is-current', s === active));
+      cursor && cursor.classList.toggle('on-dark', active.dataset.tone === 'brand');
+    }
+    // menu ativo
+    const ids = ['exames','especialidades','clinica','contato'];
+    let cur = null;
+    ids.forEach(id => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < mid) cur = id; });
+    navLinks.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#'+cur));
+  }
+
+  /* ---------- Cursor customizado (desktop, discreto) ---------- */
+  let cursor = null;
+  if (finePointer && !reduce){
+    cursor = document.querySelector('.cursor');
+    const label = cursor.querySelector('.cursor-label');
+    document.documentElement.classList.add('has-cursor');
+    let x = innerWidth/2, y = innerHeight/2, cx = x, cy = y;
+    addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; }, {passive:true});
+    (function loop(){
+      cx += (x - cx) * .22; cy += (y - cy) * .22;
+      cursor.style.transform = `translate3d(${cx}px,${cy}px,0)`;
+      requestAnimationFrame(loop);
+    })();
+    document.addEventListener('mouseover', e => {
+      const lab = e.target.closest('[data-cursor]');
+      const int = e.target.closest('a,button,.magnetic');
+      if (int){ cursor.classList.add('is-hover'); cursor.classList.remove('is-label'); }
+      else if (lab){ label.textContent = lab.dataset.cursor; cursor.classList.add('is-label'); cursor.classList.remove('is-hover'); }
+      else cursor.classList.remove('is-hover','is-label');
+    });
+    document.addEventListener('mouseleave', () => cursor.style.opacity = 0);
+    document.addEventListener('mouseenter', () => cursor.style.opacity = 1);
+  }
+
+  /* ---------- Botões magnéticos (2–5px em direção ao cursor) ---------- */
+  if (finePointer && !reduce){
+    const MAX = 5;
+    document.querySelectorAll('.magnetic').forEach(btn => {
+      btn.addEventListener('mousemove', e => {
+        const r = btn.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width/2)) / (r.width/2);
+        const dy = (e.clientY - (r.top + r.height/2)) / (r.height/2);
+        btn.style.setProperty('--bx', (dx*MAX).toFixed(2)+'px');
+        btn.style.setProperty('--by', (dy*MAX*.7).toFixed(2)+'px');
+        if (btn.classList.contains('wa-float')) btn.style.transform = `translate(${(dx*MAX).toFixed(2)}px,${(dy*MAX).toFixed(2)}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.setProperty('--bx','0px'); btn.style.setProperty('--by','0px');
+        if (btn.classList.contains('wa-float')) btn.style.transform = '';
+      });
+    });
+  }
+
+  /* ---------- Parallax das imagens ---------- */
+  const parallax = reduce ? [] : [...document.querySelectorAll('[data-speed]')];
+  function updateParallax(){
+    const vh = innerHeight;
+    parallax.forEach(img => {
+      const box = img.parentElement.getBoundingClientRect();
+      if (box.bottom < -100 || box.top > vh + 100) return;
+      const offset = (box.top + box.height/2 - vh/2);
+      img.style.transform = `translate3d(0,${(offset * parseFloat(img.dataset.speed)).toFixed(1)}px,0)`;
+    });
+  }
+
+  /* ---------- Seção fixada com scroll horizontal ---------- */
+  const hs = document.querySelector('.hs');
+  const sticky = hs.querySelector('.hs-sticky');
+  const track = hs.querySelector('.hs-track');
+  const bar = hs.querySelector('.hs-bar i');
+  const count = hs.querySelector('.hs-count');
+  const panels = track.querySelectorAll('.panel:not(.panel--cta)');
+  const setProgress = p => {
+    bar.style.transform = `scaleX(${p})`;
+    const n = Math.min(panels.length, Math.max(1, Math.ceil(p * panels.length + .001)));
+    count.textContent = String(n).padStart(2,'0') + ' / ' + panels.length;
+  };
+  const dist = () => Math.max(0, track.scrollWidth - innerWidth);
+  const desktopMQ = matchMedia('(min-width: 901px)');
+  let nativeHS = false;
+
+  function setupHS(){
+    const canPin = desktopMQ.matches && !reduce;
+    if (!canPin){ hs.classList.add('is-static'); return; }
+    hs.classList.remove('is-static');
+
+    if (window.gsap && window.ScrollTrigger){
+      gsap.registerPlugin(ScrollTrigger);
+      const mm = gsap.matchMedia();
+      mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
+        hs.classList.remove('is-static');
+        gsap.to(track, {
+          x: () => -dist(),
+          ease: 'none',
+          scrollTrigger: {
+            trigger: hs, start: 'top top', end: () => '+=' + dist(),
+            pin: sticky, scrub: .6, invalidateOnRefresh: true, anticipatePin: 1,
+            onUpdate: self => setProgress(self.progress)
+          }
+        });
+        // números dos painéis ganham leve deslocamento próprio (profundidade)
+        gsap.utils.toArray('.panel-num').forEach((el,i) => {
+          gsap.fromTo(el, {xPercent: 30}, {xPercent: -10, ease:'none',
+            scrollTrigger:{trigger: hs, start:'top top', end: () => '+=' + dist(), scrub: true}});
+        });
+        return () => { gsap.set(track,{clearProps:'transform'}); };
+      });
+      mm.add('(max-width: 900px), (prefers-reduced-motion: reduce)', () => { hs.classList.add('is-static'); });
+      addEventListener('load', () => ScrollTrigger.refresh());
+    } else {
+      // Fallback nativo: sticky + translateX controlado pelo scroll
+      nativeHS = true;
+      sticky.style.position = 'sticky'; sticky.style.top = '0';
+      const size = () => { hs.style.height = (innerHeight + dist()) + 'px'; };
+      size(); addEventListener('resize', size);
+    }
+  }
+  function updateNativeHS(){
+    if (!nativeHS || hs.classList.contains('is-static')) return;
+    const r = hs.getBoundingClientRect();
+    const total = hs.offsetHeight - innerHeight;
+    const p = Math.min(1, Math.max(0, -r.top / total));
+    track.style.transform = `translate3d(${-p * dist()}px,0,0)`;
+    setProgress(p);
+  }
+
+  /* ---------- Loop de scroll (rAF) ---------- */
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => { updateTone(); updateParallax(); updateNativeHS(); ticking = false; });
+  };
+  addEventListener('scroll', onScroll, {passive:true});
+  addEventListener('resize', onScroll);
+
+  // GSAP é carregado com defer — aguarda até ele estar disponível (ou desiste em silêncio)
+  const start = () => { setupHS(); onScroll(); };
+  if (window.gsap) start();
+  else {
+    let tries = 0;
+    const wait = setInterval(() => {
+      if (window.gsap && window.ScrollTrigger || ++tries > 30){ clearInterval(wait); start(); }
+    }, 50);
+  }
+  onScroll();
+});
+</script>
+</body>
+</html>
